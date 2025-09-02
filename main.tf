@@ -1,12 +1,14 @@
 provider "google" {
   project = var.project_id
   region  = var.region
+  zone = var.zone
 }
 
 
 module "network" {
   source = "./modules/network"
   vpc_name = var.vpc_name
+  region = var.region
 }
 
 
@@ -14,7 +16,7 @@ module "tf-instance-1" {
   source     = "./modules/instances"
   name       = "tf-instance-1"
   zone       = var.zone
-  subnetwork = module.network.subnet_01_self_link
+  subnetwork = "subnet-01"
   depends_on = [module.network]
 }
 
@@ -22,9 +24,19 @@ module "tf-instance-2" {
   source     = "./modules/instances"
   name       = "tf-instance-2"
   zone       = var.zone
-  subnetwork = module.network.subnet_02_self_link
+  subnetwork = "subnet-02"
   depends_on = [module.network]
 }
+
+
+# module "tf-instance-822329" {
+#   source     = "./modules/instances"
+#   name       = "tf-instance-822329"
+#   zone       = var.zone
+#   subnetwork = "subnet-02"
+#   depends_on = [module.network]
+# }
+
 
 module "firewall" {
   source     = "./modules/firewall"
@@ -39,9 +51,9 @@ module "storage" {
 }
 
 
-# terraform {
-#   backend "gcs" {
-#     bucket  = "# SUBSTITUA PELO NOME DO BUCKET"
-#     prefix  = "terraform/state"
-#   }
-# }
+terraform {
+  backend "gcs" {
+    bucket  = "tf-bucket-903975"
+    prefix  = "terraform/state"
+  }
+}

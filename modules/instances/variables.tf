@@ -8,7 +8,7 @@ variable "zone" {
 
 variable "machine_type" {
   type        = string
-  default     = "e2-micro"
+  default     = "e2-standard-2"
 }
 
 variable "image" {

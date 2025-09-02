@@ -1,28 +1,28 @@
 variable "region" {
   type    = string
-  default = "<preencher>>"
+  default = "us-east1"
 }
 
 
 variable "zone" {
   type    = string
-  default = "<preencher>>"
+  default = "us-east1-d"
 }
 
 
 variable "project_id" {
   type    = string
-  default = "<preencher>"
+  default = "qwiklabs-gcp-04-f0c170f6ffab"
 }
 
 
 variable "bucket_name" {
   type    = string
-  default = "<preencher>"
+  default = "tf-bucket-903975"
 }
 
 
 variable "vpc_name" {
   type    = string
-  default = "<preencher>"
+  default = "tf-vpc-303639"
 }
